@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__microsoft__browser_resize",
+      "Bash(npx:*)",
+      "Bash(npm search:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(npm install:*)",
+      "Read(C:\\Users\\skdnc/**)",
+      "Bash(git remote add:*)",
+      "Bash(git checkout:*)",
+      "Bash(chmod:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

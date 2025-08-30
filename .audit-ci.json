@@ -1,0 +1,13 @@
+{
+  "allowlist": [],
+  "moderate": false,
+  "high": true,
+  "critical": true,
+  "advisories": [],
+  "whitelist": [],
+  "report-type": "full",
+  "package-manager": "npm",
+  "path": "./",
+  "show-found": true,
+  "skip-dev": false
+}

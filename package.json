@@ -1,12 +1,15 @@
 {
-  "name": "mysite",
+  "name": "thumbnail-downloader",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy:safe": "node scripts/deploy-safe.js",
+    "deploy:check": "npm audit && npm run lint && npm run build",
+    "backup:create": "git tag backup-$(git branch --show-current)-$(date -u +%Y-%m-%dT%H-%M-%S-000Z)"
   },
   "dependencies": {
     "react": "19.1.0",

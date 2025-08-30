@@ -1,0 +1,96 @@
+name: Main Server Deployment
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  NODE_VERSION: '18'
+  DEPLOYMENT_ENV: 'production'
+
+jobs:
+  # 보안 검사
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Security audit
+      run: npm audit --audit-level high
+    
+    - name: Dependency check
+      run: npx audit-ci --config .audit-ci.json
+
+  # 품질 검사
+  quality-checks:
+    runs-on: ubuntu-latest
+    needs: security-audit
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci
+    
+    - name: Lint check
+      run: npm run lint
+    
+    - name: Type check
+      run: npx tsc --noEmit
+    
+    - name: Build test
+      run: npm run build
+
+  # 메인 서버 배포
+  deploy-main:
+    runs-on: ubuntu-latest
+    needs: [security-audit, quality-checks]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+    
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm ci --production
+    
+    - name: Build application
+      run: npm run build
+      env:
+        NODE_ENV: production
+    
+    - name: Deploy to Main Server
+      run: |
+        echo "🚀 Deploying to production server..."
+        # 여기에 실제 배포 스크립트 추가
+        # rsync, SCP, 또는 Docker 배포 명령어
+        
+    - name: Health Check
+      run: |
+        echo "🔍 Performing health check..."
+        # 배포된 서버 상태 확인
+        
+    - name: Rollback on failure
+      if: failure()
+      run: |
+        echo "❌ Deployment failed, initiating rollback..."
+        # 롤백 스크립트 실행
